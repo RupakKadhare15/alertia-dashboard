@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iL2RCsM36EXxyk+ozCYFp3OLZ1lmKETtRirMnD6rQzE='; style-src 'sha256-DoFN82JhvgqksVng33afL616nigaUxVbzyk/t1BxaC8='; font-src data:; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j6B090YyJtY+pMJK6sLNypUDujl5IuZlFbvVBeDAxKc='; style-src 'sha256-tpXxvHpVpOUULnfI3wIfxJleYcPtGoCG7pSGoRqFOgM='; font-src data:; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#35143A">
@@ -174,8 +174,8 @@ details ol{margin:0;padding:4px 26px 18px 66px}
 .film .clip2{opacity:0}
 .film.near .clip2{transform:scale(4.2);opacity:0;filter:none}
 .film2 .clip{opacity:0}
-.film2 .clip2{opacity:1;filter:brightness(.85)}
-.film2 .vig{background:linear-gradient(rgba(8,2,10,.78),transparent 36%),radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,2,10,.7) 100%)}
+.film2 .clip2{opacity:1;filter:brightness(.55)}
+
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,2,10,.78) 100%);pointer-events:none}
 .room *{transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .4s,fill .3s}
 #r_arm{transform-origin:846px 590px;transform:rotate(9deg)}
@@ -201,14 +201,15 @@ details ol{margin:0;padding:4px 26px 18px 66px}
 .steam{animation:steam 3s ease-in-out infinite}
 .steam+.steam{animation-delay:1.4s}
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.5}100%{opacity:0;transform:translateY(-16px)}}
-.ititle{position:absolute;z-index:2;left:16px;right:16px;top:clamp(18px,7vh,70px);display:grid;justify-items:center;max-width:none;text-align:center;font-weight:800;font-size:clamp(24px,4.2vw,50px);line-height:1.15;text-shadow:0 2px 30px rgba(0,0,0,.6),0 0 30px rgba(255,179,207,.45)}
+.ititle{position:absolute;z-index:2;left:16px;right:16px;top:50%;transform:translateY(-50%);display:grid;justify-items:center;max-width:none;text-align:center;font-weight:800;font-size:clamp(30px,5.4vw,72px);line-height:1.15;text-shadow:0 2px 30px rgba(0,0,0,.6),0 0 30px rgba(255,179,207,.45)}
 .ititle>span{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
 .ititle>span.on{opacity:1;transform:none}
 .ititle b{display:block;font-weight:800}
 .ititle .hl{text-shadow:none}
-.close{position:relative;z-index:1;margin-top:clamp(40px,9vh,90px);opacity:0;transform:scale(.3);pointer-events:none;transition:opacity .5s ease,transform 1.05s cubic-bezier(.3,.9,.3,1)}
+.close{position:relative;z-index:1;opacity:0;transform:scale(.3);pointer-events:none;transition:opacity .5s ease,transform 1.05s cubic-bezier(.3,.9,.3,1)}
 .near .close{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s,.35s}
 .intro .phone{height:min(540px,64vh)}
+@media (min-width:861px) and (min-height:760px){.intro .phone{zoom:1.22}}
 .intro .phone.alarm{box-shadow:0 0 0 2px var(--red),0 0 140px rgba(200,20,47,.8);animation:buzz .45s linear 2}
 @keyframes buzz{20%{transform:translateX(-5px) rotate(-1.2deg)}40%{transform:translateX(5px) rotate(1.2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .push{position:absolute;z-index:2;top:42px;left:8px;right:8px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);color:var(--red);border-radius:18px;padding:10px 12px;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-90px);transition:opacity .25s,transform .45s cubic-bezier(.3,1.3,.5,1)}
@@ -218,7 +219,22 @@ details ol{margin:0;padding:4px 26px 18px 66px}
 .ilink.on{display:block;animation:ring 1.1s ease-in-out infinite}
 @keyframes ring{0%,100%{box-shadow:0 0 0 2px var(--plum-2)}50%{box-shadow:0 0 0 2px var(--plum-2),0 0 0 9px rgba(93,42,99,.22)}}
 .ilink.hit{animation:none;background:rgba(93,42,99,.3)}
-.igo{display:none;width:100%;border:0;border-radius:16px;background:var(--pen);color:var(--plum);font-weight:800;font-size:18px;padding:15px 12px}
+.ilink.hit::after{content:"";position:absolute;left:38%;top:4%;width:46px;height:46px;border-radius:50%;background:rgba(93,42,99,.55);animation:tap .6s ease-out forwards}
+@keyframes tap{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
+.scr{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(160deg,#5d2a63,#35143a 60%,#4b1730);opacity:0;transition:opacity .28s}
+[data-scene=pay] .scr-pay,[data-scene=bank] .scr-bank{opacity:1}
+.card{position:relative;width:222px;height:138px;border-radius:14px;background:linear-gradient(135deg,#fff,#f3d9e6);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;left:18px;top:30px;width:38px;height:28px;border-radius:6px;background:var(--amber)}
+.dots{position:absolute;left:18px;bottom:22px;width:186px;overflow:hidden;white-space:nowrap;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:1.5px;clip-path:inset(0 100% 0 0)}
+[data-scene=pay] .dots{animation:fillin 1s steps(16) .25s forwards}
+@keyframes fillin{to{clip-path:inset(0 0 0 0)}}
+.paybtn{width:222px;height:50px;border-radius:12px;background:var(--pen)}
+[data-scene=pay] .paybtn{animation:press .3s ease 1.3s}
+@keyframes press{50%{transform:scale(.93);background:#fff}}
+.scr-bank svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bal{color:#fff;font-weight:800;font-size:31px;font-variant-numeric:tabular-nums;transition:color .3s}
+.bal.red{color:#ff6b81}
+.igo{display:none;width:100%;text-align:center;border:0;border-radius:16px;background:var(--pen);color:var(--plum);font-weight:800;font-size:18px;padding:15px 12px}
 .igo.on{display:block;animation:pop .4s cubic-bezier(.3,1.5,.5,1),glow 1.1s ease-in-out .4s infinite}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}}
 @keyframes glow{50%{box-shadow:0 0 0 9px rgba(255,179,207,.3)}}
@@ -260,9 +276,8 @@ details ol{margin:0;padding:4px 26px 18px 66px}
   .menu,.navgo{display:none}
   .demo{margin-top:18px}
   .demo .phone{height:500px}
-  .ititle{top:14px;font-size:23px}
+  .ititle{font-size:31px}
   .clip{object-position:56% 50%}
-  .close{margin-top:24px}
   .intro .phone{height:min(470px,62vh)}
   .skip{right:50%;transform:translateX(50%);bottom:10px;min-height:40px;padding:8px 18px;font-size:16px}
   h1{font-size:28px}
@@ -336,13 +351,14 @@ details ol{margin:0;padding:4px 26px 18px 66px}
   <video class="clip" id="clip" src="intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
   <video class="clip clip2" id="clip2" src="outro.mp4" muted playsinline preload="none" aria-hidden="true"></video>
   <div class="vig"></div>
-  <p class="ititle"><span id="intro_q" data-t="intro_q">What would you do?</span><span id="intro_h"><b id="intro_a"></b><span class="hl" id="intro_b"></span> <span id="intro_c"></span></span></p>
+  <p class="ititle"><span id="intro_h"><b id="intro_a"></b><span class="hl" id="intro_b"></span> <span id="intro_c"></span></span></p>
   <div class="close">
-    <div class="phone" id="intro_phone">
+    <div class="phone" id="intro_phone" aria-hidden="true">
       <div class="clock">9:41</div>
-      <div class="push" id="intro_push" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 19 24 7l19 12M8 19h32M11 23v13M19 23v13M29 23v13M37 23v13M6 40h36"/></svg><span id="intro_bal"></span></div>
-      <div class="bubble" id="intro_bubble"><p id="intro_msg"></p><button type="button" class="ilink" id="intro_link"></button></div>
-      <div class="stack"><button type="button" class="igo" id="intro_go"></button><div class="iverdict" id="intro_card"><svg class="igauge" viewBox="0 0 220 124"><path class="b1" d="M16 110A94 94 0 0 1 54.700 34"/><path class="b2" d="M61.700 29.200A94 94 0 0 1 158.300 29.200"/><path class="b3" d="M165.300 34A94 94 0 0 1 204 110"/><g class="ineedle" id="intro_needle"><path d="M110 110 42 110"/><circle cx="110" cy="110" r="10"/></g></svg><span id="intro_level"></span></div></div>
+      <div class="scr scr-pay"><div class="card"><span class="dots">•••• •••• •••• ••••</span></div><div class="paybtn"></div></div>
+      <div class="scr scr-bank"><svg viewBox="0 0 48 48"><path d="M5 19 24 7l19 12M8 19h32M11 23v13M19 23v13M29 23v13M37 23v13M6 40h36"/></svg><span class="bal" id="intro_bal"></span></div>
+      <div class="bubble" id="intro_bubble"><p id="intro_msg"></p><span class="ilink" id="intro_link"></span></div>
+      <div class="stack"><div class="igo" id="intro_go"></div><div class="iverdict" id="intro_card"><svg class="igauge" viewBox="0 0 220 124"><path class="b1" d="M16 110A94 94 0 0 1 54.700 34"/><path class="b2" d="M61.700 29.200A94 94 0 0 1 158.300 29.200"/><path class="b3" d="M165.300 34A94 94 0 0 1 204 110"/><g class="ineedle" id="intro_needle"><path d="M110 110 42 110"/><circle cx="110" cy="110" r="10"/></g></svg><span id="intro_level"></span></div></div>
       <div class="rew" id="intro_rew"><svg viewBox="0 0 48 48"><path d="M23 12v24L5 24zM43 12v24L25 24z"/></svg></div>
     </div>
   </div>
@@ -1259,9 +1275,10 @@ const TEXT = {
     $("#intro_a").textContent = t.title_a; $("#intro_b").textContent = t.title_b; $("#intro_c").textContent = t.title_c;
     $("#intro_msg").replaceChildren(...marked(t.example_text, r));
     $("#intro_level").textContent = labelOf(r);
-    $("#intro_go").textContent = t.go; $("#intro_link").setAttribute("aria-label", t.clicked);
-    bal.textContent = `− CHF ${swiss(2480)}.00`;
-    for (const s of ["#intro_q", "#intro_h", "#intro_bubble", "#intro_card", "#intro_rew", "#intro_push", "#intro_link", "#intro_go"]) on(s, false);
+    $("#intro_go").textContent = t.go;
+    const money = (n) => `CHF ${swiss(n)}.00`;
+    bal.textContent = money(2480); bal.classList.remove("red"); phone.dataset.scene = "";
+    for (const s of ["#intro_h", "#intro_bubble", "#intro_card", "#intro_rew", "#intro_link", "#intro_go"]) on(s, false);
     for (const s of ["#intro_link", "#intro_go"]) $(s).classList.remove("hit");
     room.classList.remove("ping", "pick", "hold", "calm"); room.style.transformOrigin = "";
     bubble.classList.remove("swept"); phone.classList.remove("alarm"); turn($("#intro_needle"), null);
@@ -1314,26 +1331,29 @@ const TEXT = {
         room.style.transformOrigin = `${box.left + box.width / 2}px ${box.top + box.height / 2}px`;
       }
       on("#intro_bubble"); el.classList.add("near");
-      await wait(1500);
-      on("#intro_q"); on("#intro_link"); on("#intro_go");
-      const choice = await Promise.race([
-        new Promise((pick) => { $("#intro_link").onclick = () => pick("link"); $("#intro_go").onclick = () => pick("check"); }),
-        sleep(2400).then(() => "link"),
-      ]);
-      await wait(0);
-      if (choice === "link") {
-        $("#intro_link").classList.add("hit"); on("#intro_go", false); on("#intro_q", false);
-        await wait(450);
-        on("#intro_push"); phone.classList.add("alarm");
-        await wait(2000);
-        on("#intro_rew"); phone.classList.remove("alarm");
-        await wait(650);
-        on("#intro_rew", false); on("#intro_push", false); on("#intro_link", false); on("#intro_go"); on("#intro_q");
-        await wait(800);
-      }
-      $("#intro_go").classList.add("hit"); on("#intro_link", false);
+      await wait(1300);
+      $("#intro_link").classList.add("on", "hit");                  // she taps the link
+      await wait(650);
+      phone.dataset.scene = "pay";                                  // and types in her card
+      await wait(1750);
+      phone.dataset.scene = "bank"; phone.classList.add("alarm"); bal.classList.add("red");
+      const t0 = performance.now();                                 // the account is emptied
+      const tick = (now) => { const p = Math.min(1, (now - t0) / 1000); bal.textContent = money(2480 * (1 - p)); if (p < 1 && run === introRun && phone.dataset.scene === "bank") requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      await wait(1900);
+      on("#intro_rew"); phone.classList.remove("alarm");            // rewind: back through the card to the message
+      await wait(260);
+      phone.dataset.scene = "pay";
+      await wait(260);
+      phone.dataset.scene = ""; $("#intro_link").classList.remove("on", "hit"); bal.classList.remove("red"); bal.textContent = money(2480);
+      await wait(330);
+      on("#intro_rew", false);
+      await wait(350);
+      on("#intro_go");                                              // this time she checks first
+      await wait(800);
+      $("#intro_go").classList.add("hit");
       await wait(300);
-      on("#intro_go", false); on("#intro_q", false); bubble.classList.add("swept");
+      on("#intro_go", false); bubble.classList.add("swept");
       await wait(1000);
       on("#intro_card"); turn($("#intro_needle"), r.percent);
       await wait(1300);
@@ -1353,7 +1373,9 @@ const TEXT = {
         end();
         return;
       }
-      if (!film) { room.classList.add("calm"); room.classList.remove("ping"); el.classList.remove("near"); el.classList.add("endshot"); await wait(900); }
+      if (!film) { room.classList.add("calm"); room.classList.remove("ping"); }
+      el.classList.remove("near"); el.classList.add("endshot");
+      await wait(900);
       on("#intro_h");
       await wait(2000);
       end();
