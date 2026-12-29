@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j6B090YyJtY+pMJK6sLNypUDujl5IuZlFbvVBeDAxKc='; style-src 'sha256-tpXxvHpVpOUULnfI3wIfxJleYcPtGoCG7pSGoRqFOgM='; font-src data:; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TQ3/5edTrqhUGwu14M4i+fWUr0u3A58y+Q2vn+G/7Kg='; style-src 'sha256-tpXxvHpVpOUULnfI3wIfxJleYcPtGoCG7pSGoRqFOgM='; font-src data:; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#35143A">
@@ -358,7 +358,7 @@ details ol{margin:0;padding:4px 26px 18px 66px}
       <div class="scr scr-pay"><div class="card"><span class="dots">•••• •••• •••• ••••</span></div><div class="paybtn"></div></div>
       <div class="scr scr-bank"><svg viewBox="0 0 48 48"><path d="M5 19 24 7l19 12M8 19h32M11 23v13M19 23v13M29 23v13M37 23v13M6 40h36"/></svg><span class="bal" id="intro_bal"></span></div>
       <div class="bubble" id="intro_bubble"><p id="intro_msg"></p><span class="ilink" id="intro_link"></span></div>
-      <div class="stack"><div class="igo" id="intro_go"></div><div class="iverdict" id="intro_card"><svg class="igauge" viewBox="0 0 220 124"><path class="b1" d="M16 110A94 94 0 0 1 54.700 34"/><path class="b2" d="M61.700 29.200A94 94 0 0 1 158.300 29.200"/><path class="b3" d="M165.300 34A94 94 0 0 1 204 110"/><g class="ineedle" id="intro_needle"><path d="M110 110 42 110"/><circle cx="110" cy="110" r="10"/></g></svg><span id="intro_level"></span></div></div>
+      <div class="stack"><div class="igo" id="intro_go"></div><div class="safe" id="intro_safe"><span id="intro_keep"></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="iverdict" id="intro_card"><svg class="igauge" viewBox="0 0 220 124"><path class="b1" d="M16 110A94 94 0 0 1 54.700 34"/><path class="b2" d="M61.700 29.200A94 94 0 0 1 158.300 29.200"/><path class="b3" d="M165.300 34A94 94 0 0 1 204 110"/><g class="ineedle" id="intro_needle"><path d="M110 110 42 110"/><circle cx="110" cy="110" r="10"/></g></svg><span id="intro_level"></span></div></div>
       <div class="rew" id="intro_rew"><svg viewBox="0 0 48 48"><path d="M23 12v24L5 24zM43 12v24L25 24z"/></svg></div>
     </div>
   </div>
@@ -1278,7 +1278,8 @@ const TEXT = {
     $("#intro_go").textContent = t.go;
     const money = (n) => `CHF ${swiss(n)}.00`;
     bal.textContent = money(2480); bal.classList.remove("red"); phone.dataset.scene = "";
-    for (const s of ["#intro_h", "#intro_bubble", "#intro_card", "#intro_rew", "#intro_link", "#intro_go"]) on(s, false);
+    for (const s of ["#intro_h", "#intro_bubble", "#intro_card", "#intro_safe", "#intro_rew", "#intro_link", "#intro_go"]) on(s, false);
+    $("#intro_keep").textContent = money(2480);
     for (const s of ["#intro_link", "#intro_go"]) $(s).classList.remove("hit");
     room.classList.remove("ping", "pick", "hold", "calm"); room.style.transformOrigin = "";
     bubble.classList.remove("swept"); phone.classList.remove("alarm"); turn($("#intro_needle"), null);
@@ -1331,31 +1332,27 @@ const TEXT = {
         room.style.transformOrigin = `${box.left + box.width / 2}px ${box.top + box.height / 2}px`;
       }
       on("#intro_bubble"); el.classList.add("near");
-      await wait(1300);
-      $("#intro_link").classList.add("on", "hit");                  // she taps the link
-      await wait(650);
-      phone.dataset.scene = "pay";                                  // and types in her card
-      await wait(1750);
-      phone.dataset.scene = "bank"; phone.classList.add("alarm"); bal.classList.add("red");
-      const t0 = performance.now();                                 // the account is emptied
-      const tick = (now) => { const p = Math.min(1, (now - t0) / 1000); bal.textContent = money(2480 * (1 - p)); if (p < 1 && run === introRun && phone.dataset.scene === "bank") requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
       await wait(1900);
-      on("#intro_rew"); phone.classList.remove("alarm");            // rewind: back through the card to the message
-      await wait(260);
-      phone.dataset.scene = "pay";
-      await wait(260);
-      phone.dataset.scene = ""; $("#intro_link").classList.remove("on", "hit"); bal.classList.remove("red"); bal.textContent = money(2480);
-      await wait(330);
-      on("#intro_rew", false);
+      $("#intro_link").classList.add("on", "hit");                  // she taps the link
+      await wait(500);
+      phone.dataset.scene = "pay";                                  // and types in her card
+      await wait(1500);
+      phone.dataset.scene = "bank";                                 // her account
+      await wait(500);
+      bal.classList.add("red"); phone.classList.add("alarm");       // is emptied
+      const t0 = performance.now();
+      const tick = (now) => { const p = Math.min(1, (now - t0) / 900); bal.textContent = money(2480 * (1 - p)); if (p < 1 && run === introRun && phone.dataset.scene === "bank") requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      await wait(1400);
+      on("#intro_rew"); phone.classList.remove("alarm");            // rewind
+      await wait(600);
+      phone.dataset.scene = ""; on("#intro_rew", false); $("#intro_link").classList.remove("on", "hit");
       await wait(350);
-      on("#intro_go");                                              // this time she checks first
-      await wait(800);
-      $("#intro_go").classList.add("hit");
-      await wait(300);
-      on("#intro_go", false); bubble.classList.add("swept");
-      await wait(1000);
+      bubble.classList.add("swept");                                // the same message, checked first
+      await wait(750);
       on("#intro_card"); turn($("#intro_needle"), r.percent);
+      await wait(750);
+      on("#intro_safe");                                            // and the money stays
       await wait(1300);
       let outro = false;
       if (film && !clip2.error) {
